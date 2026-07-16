@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adam — ESA, PIP and permitted work — Newcastle 2026/27</title>
+<style>
+:root{
+  --ink:#16262E;--ink2:#42565F;--ink3:#748891;
+  --paper:#EFF0EC;--surf:#FFFFFF;--surf2:#FAFBF9;--rule:#D5D8D2;--rule2:#E6E8E3;
+  --wage:#14655A;--esa:#3E7C9B;--pip:#6B5B95;--cut:#A0442B;
+  --wbg:#FBF3E2;--wrule:#D8B65E;--wink:#6B531A;
+  --dbg:#FBEAE6;--drule:#C4705A;--dink:#8C2F14;
+  --r:4px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+.num{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+header.top{background:var(--ink);color:#EFF0EC;padding:26px 24px;border-bottom:3px solid var(--wage)}
+.wrap{max-width:1220px;margin:0 auto}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FB3AC;margin:0 0 8px}
+h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(24px,3.6vw,36px);line-height:1.12;margin:0 0 10px;letter-spacing:-.015em}
+.standfirst{margin:0;max-width:66ch;color:#B9C6CB;font-size:14.5px}
+.toolbar{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:13px;padding:7px 13px;border-radius:var(--r);border:1px solid rgba(255,255,255,.28);background:transparent;color:#EFF0EC;cursor:pointer}
+button:hover{background:rgba(255,255,255,.1)}
+main{max-width:1220px;margin:0 auto;padding:24px;display:grid;gap:24px;grid-template-columns:minmax(320px,380px) 1fr;align-items:start}
+@media(max-width:940px){main{grid-template-columns:1fr;padding:14px;gap:16px}}
+.panel{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r)}
+.panel>h2{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink2);margin:0;padding:13px 18px;border-bottom:1px solid var(--rule2);background:var(--surf2);border-radius:var(--r) var(--r) 0 0}
+.pb{padding:18px}
+.right{display:grid;gap:24px}
+@media(max-width:940px){.right{gap:16px}}
+fieldset{border:0;padding:0;margin:0 0 20px}
+fieldset:last-of-type{margin-bottom:0}
+legend{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600;padding:0 0 7px;margin:0 0 10px;border-bottom:1px solid var(--rule2);width:100%}
+.f{margin-bottom:13px}.f:last-child{margin-bottom:0}
+label{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+.hint{font-size:11.5px;color:var(--ink3);margin:4px 0 0;line-height:1.45}
+input[type=number],input[type=text],select{width:100%;padding:8px 10px;font-size:14.5px;min-height:40px;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;border:1px solid var(--rule);border-radius:var(--r);background:#fff;color:var(--ink)}
+select{font-family:inherit;font-variant-numeric:normal}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--wage);outline-offset:2px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;margin-bottom:8px}
+.chk input{margin-top:3px;width:17px;height:17px;accent-color:var(--wage);flex:none}
+.chk label{margin:0;font-weight:400}
+input[type=range]{width:100%;accent-color:var(--wage);height:32px;padding:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px}
+.card.hero{border-left:5px solid var(--wage)}
+.card.bad{border-left:5px solid var(--cut);background:var(--dbg)}
+.card .cl{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);margin:0 0 3px}
+.card .cv{font-size:27px;font-weight:600;margin:0;letter-spacing:-.025em;line-height:1.1}
+.card .cs{font-size:11.5px;color:var(--ink3);margin:3px 0 0}
+.bar{display:flex;height:38px;border-radius:3px;overflow:hidden;border:1px solid var(--rule);background:#F4F5F2}
+.bar span{display:block;height:100%;transition:width .35s ease}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:11px;font-size:12.5px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.key b{font-weight:500}
+.key .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink2);margin-left:5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule2)}
+th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sub td{color:var(--ink2);padding-left:24px;font-size:12.5px}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink);border-bottom:none;background:var(--surf2)}
+tr.neg td.n{color:var(--cut)}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.gl{stroke:var(--rule2);stroke-width:1}
+.ax{font-family:"IBM Plex Mono",monospace;font-size:9.5px;fill:var(--ink3)}
+.p1{fill:none;stroke:var(--wage);stroke-width:2.5;stroke-linejoin:round}
+.p2{fill:none;stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:4 3}
+.mk{stroke:var(--cut);stroke-width:1.5;stroke-dasharray:3 3}
+.cliffzone{fill:var(--cut);opacity:.07}
+.flag{background:var(--wbg);border:1px solid var(--wrule);border-radius:var(--r);padding:11px 13px;margin-bottom:9px;font-size:12.5px;color:var(--wink)}
+.flag.danger{background:var(--dbg);border-color:var(--drule);color:var(--dink)}
+.flag:last-child{margin-bottom:0}
+.flag b{display:block;margin-bottom:2px}
+details{border-top:1px solid var(--rule2);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink2);font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\25B8 ";color:var(--ink3)}
+details[open] summary::before{content:"\25BE "}
+.rate-row{display:grid;grid-template-columns:1fr 108px;gap:8px;align-items:center;margin-bottom:7px}
+.rate-row label{margin:0;font-size:12.5px;font-weight:400;color:var(--ink2)}
+.rate-row input{min-height:34px;padding:5px 8px;font-size:13px}
+.rate-grp{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--rule2)}
+.stamp{font-size:11.5px;color:var(--ink3);margin:12px 0}
+.stamp b{color:var(--cut);font-weight:600}
+.notes{font-size:12.5px;color:var(--ink2)}
+.notes h3{font-family:Georgia,serif;font-size:14.5px;margin:16px 0 5px;color:var(--ink)}
+.notes h3:first-child{margin-top:0}
+.notes ul{margin:0;padding-left:17px}
+.notes li{margin-bottom:4px}
+.notes a{color:var(--wage)}
+footer{max-width:1220px;margin:0 auto;padding:6px 24px 48px;font-size:11.5px;color:var(--ink3)}
+footer a{color:var(--ink2)}
+@media print{
+  header.top{background:#fff;color:#000;border-bottom:2px solid #000}
+  .standfirst,.eyebrow{color:#444}
+  .toolbar,form,details{display:none}
+  main{grid-template-columns:1fr;padding:0}
+  .panel{break-inside:avoid;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <p class="eyebrow">Newcastle upon Tyne &middot; couple &middot; New Style ESA + PIP &middot; rates as at <span id="stampTop">April 2026</span></p>
+  <h1>The 16-hour cliff</h1>
+  <p class="standfirst">This is not a taper. Universal Credit tapers &mdash; earn more, keep 45p of every pound, the award falls gradually. ESA does not. Permitted work has two hard limits, and breaching either ends the whole award, not just the excess. Every figure below is editable, rates included.</p>
+  <div class="toolbar">
+    <button type="button" id="bSave">Copy shareable link</button>
+    <button type="button" id="bReset">Reset to April 2026 rates</button>
+    <button type="button" id="bPrint">Print / save as PDF</button>
+    <span id="msg" style="font-size:12.5px;color:#8FB3AC;align-self:center"></span>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<form class="panel" id="form" autocomplete="off">
+ <h2>Adam's situation</h2>
+ <div class="pb">
+
+  <fieldset>
+   <legend>Work</legend>
+   <div class="f">
+     <label for="hours">Hours per week</label>
+     <input type="number" id="hours" value="10.5" min="0" max="40" step="0.5">
+     <input type="range" id="hoursR" value="10.5" min="0" max="20" step="0.5" aria-label="Hours per week">
+   </div>
+   <div class="f">
+     <label for="rate">Hourly rate (&pound;)</label>
+     <input type="number" id="rate" value="12.71" min="0" step="0.01">
+     <p class="hint">National Living Wage is <span class="num" id="nlwEcho">12.71</span> from 1 April 2026, age 21+.</p>
+   </div>
+  </fieldset>
+
+  <fieldset>
+   <legend>Benefits</legend>
+   <div class="f">
+     <label for="esa">New Style ESA group</label>
+     <select id="esa">
+       <option value="sup" selected>Support Group</option>
+       <option value="wrag">Work-Related Activity Group</option>
+       <option value="ass">Assessment phase</option>
+       <option value="none">Not claiming ESA</option>
+     </select>
+     <p class="hint">Support Group has no time limit. WRAG stops after 365 days. Income-related ESA ended in April 2026 &mdash; any current award is New Style.</p>
+   </div>
+   <div class="f">
+     <label for="pipdl">PIP daily living</label>
+     <select id="pipdl">
+       <option value="e">Enhanced</option>
+       <option value="s" selected>Standard &mdash; &pound;306.80 per 4 weeks</option>
+       <option value="n">Not awarded</option>
+     </select>
+   </div>
+   <div class="f">
+     <label for="pipmob">PIP mobility</label>
+     <select id="pipmob">
+       <option value="e">Enhanced</option>
+       <option value="s">Standard</option>
+       <option value="n" selected>Not awarded</option>
+     </select>
+     <p class="hint">&pound;306.80 every 4 weeks is exactly the standard daily living rate with no mobility component. Not means-tested, not taxed, unaffected by hours or by the wife's earnings.</p>
+   </div>
+  </fieldset>
+
+  <fieldset>
+   <legend>Household</legend>
+   <div class="f">
+     <label for="wife">Wife's net earnings (&pound; per week)</label>
+     <input type="number" id="wife" value="0" min="0" step="10">
+     <p class="hint">No effect on ESA or PIP. Does affect Council Tax Support, which is assessed on household income.</p>
+   </div>
+   <div class="f">
+     <label for="ctBand">Council tax band</label>
+     <select id="ctBand">
+       <option value="A" selected>Band A</option><option value="B">Band B</option>
+       <option value="C">Band C</option><option value="D">Band D</option>
+       <option value="E">Band E</option><option value="F">Band F</option>
+       <option value="G">Band G</option><option value="H">Band H</option>
+     </select>
+     <p class="hint">No single person discount &mdash; two adults in the property.</p>
+   </div>
+   <div class="chk">
+     <input type="checkbox" id="pwDis">
+     <label for="pwDis">Council disregards permitted work earnings for CTS</label>
+   </div>
+   <p class="hint" style="margin:-4px 0 12px">Some councils ignore permitted work earnings entirely. Newcastle's published scheme does not list it among the disregards, so this is off by default. Confirm before relying on it &mdash; it can move a whole band.</p>
+   <div class="f">
+     <label for="capital">Household savings (&pound;)</label>
+     <input type="number" id="capital" value="0" min="0" step="100">
+     <p class="hint">Newcastle CTS pays nothing at &pound;6,000 or more. ESA and PIP are unaffected by savings at any level.</p>
+   </div>
+  </fieldset>
+
+  <details>
+   <summary>Edit the underlying rates</summary>
+   <p class="stamp">Verified for <b>2026/27</b>. Edit when the April uprating lands, then copy the shareable link to keep the new figures.</p>
+   <div class="rate-row"><label for="rStamp">Header label</label><input type="text" id="rStamp" value="April 2026"></div>
+
+   <p class="rate-grp">ESA &mdash; weekly</p>
+   <div class="rate-row"><label for="r_esa_p">Personal allowance, 25+</label><input type="number" id="r_esa_p" step="0.01"></div>
+   <div class="rate-row"><label for="r_esa_sc">Support component</label><input type="number" id="r_esa_sc" step="0.01"></div>
+   <div class="rate-row"><label for="r_esa_wc">Work-related activity component</label><input type="number" id="r_esa_wc" step="0.01"></div>
+   <div class="rate-row"><label for="r_pwlim">Permitted work earnings limit</label><input type="number" id="r_pwlim" step="0.01"></div>
+   <div class="rate-row"><label for="r_pwhrs">Permitted work hours limit</label><input type="number" id="r_pwhrs" step="0.5"></div>
+
+   <p class="rate-grp">PIP &mdash; weekly</p>
+   <div class="rate-row"><label for="r_dl_e">Daily living, enhanced</label><input type="number" id="r_dl_e" step="0.01"></div>
+   <div class="rate-row"><label for="r_dl_s">Daily living, standard</label><input type="number" id="r_dl_s" step="0.01"></div>
+   <div class="rate-row"><label for="r_mb_e">Mobility, enhanced</label><input type="number" id="r_mb_e" step="0.01"></div>
+   <div class="rate-row"><label for="r_mb_s">Mobility, standard</label><input type="number" id="r_mb_s" step="0.01"></div>
+
+   <p class="rate-grp">Tax and NI</p>
+   <div class="rate-row"><label for="r_pa">Personal allowance (annual)</label><input type="number" id="r_pa" step="1"></div>
+   <div class="rate-row"><label for="r_br">Basic rate (%)</label><input type="number" id="r_br" step="1"></div>
+   <div class="rate-row"><label for="r_nit">NI primary threshold (weekly)</label><input type="number" id="r_nit" step="1"></div>
+   <div class="rate-row"><label for="r_nir">NI rate (%)</label><input type="number" id="r_nir" step="1"></div>
+   <div class="rate-row"><label for="r_nlw">National Living Wage</label><input type="number" id="r_nlw" step="0.01"></div>
+
+   <p class="rate-grp">Newcastle council tax &mdash; annual</p>
+   <div class="rate-row"><label for="r_ct_A">Band A</label><input type="number" id="r_ct_A" step="0.01"></div>
+   <div class="rate-row"><label for="r_ct_B">Band B</label><input type="number" id="r_ct_B" step="0.01"></div>
+   <div class="rate-row"><label for="r_ct_C">Band C</label><input type="number" id="r_ct_C" step="0.01"></div>
+   <div class="rate-row"><label for="r_ct_D">Band D</label><input type="number" id="r_ct_D" step="0.01"></div>
+   <div class="rate-row"><label for="r_ct_E">Band E</label><input type="number" id="r_ct_E" step="0.01"></div>
+   <div class="rate-row"><label for="r_ct_F">Band F</label><input type="number" id="r_ct_F" step="0.01"></div>
+   <div class="rate-row"><label for="r_ct_G">Band G</label><input type="number" id="r_ct_G" step="0.01"></div>
+   <div class="rate-row"><label for="r_ct_H">Band H</label><input type="number" id="r_ct_H" step="0.01"></div>
+
+   <p class="rate-grp">Newcastle CTS &mdash; weekly couple bands</p>
+   <div class="rate-row"><label for="r_cts_1">100% discount up to</label><input type="number" id="r_cts_1" step="0.01"></div>
+   <div class="rate-row"><label for="r_cts_2">90% discount up to</label><input type="number" id="r_cts_2" step="0.01"></div>
+   <div class="rate-row"><label for="r_cts_3">85% discount up to</label><input type="number" id="r_cts_3" step="0.01"></div>
+   <div class="rate-row"><label for="r_cts_4">50% discount up to</label><input type="number" id="r_cts_4" step="0.01"></div>
+   <div class="rate-row"><label for="r_cts_5">25% discount up to</label><input type="number" id="r_cts_5" step="0.01"></div>
+   <div class="rate-row"><label for="r_cts_d">Earnings disregard, couple</label><input type="number" id="r_cts_d" step="0.01"></div>
+   <div class="rate-row"><label for="r_cts_c">CTS savings cut-off</label><input type="number" id="r_cts_c" step="100"></div>
+  </details>
+
+ </div>
+</form>
+
+<div class="right">
+
+ <div class="cards">
+   <div class="card hero"><p class="cl">Total per week</p><p class="cv num" id="cWk">&pound;0</p><p class="cs" id="cWkS"></p></div>
+   <div class="card"><p class="cl">Blended rate per hour</p><p class="cv num" id="cBl">&pound;0</p><p class="cs" id="cBlS"></p></div>
+   <div class="card" id="cRoomCard"><p class="cl">Headroom before the cliff</p><p class="cv num" id="cRoom">&pound;0</p><p class="cs" id="cRoomS"></p></div>
+ </div>
+
+ <section class="panel">
+  <h2>Where it comes from</h2>
+  <div class="pb">
+    <div class="bar" id="bar" role="img" aria-label="Proportional breakdown of weekly income"></div>
+    <div class="key" id="key"></div>
+    <p style="margin:16px 0 0;font-size:13px;color:var(--ink2)" id="mNote"></p>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Total weekly income against hours worked</h2>
+  <div style="padding:18px 18px 4px"><svg class="chart" id="chart" viewBox="0 0 620 280" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="pb" style="padding-top:0">
+    <div class="key">
+      <span><i style="background:var(--wage)"></i><b>Total income</b></span>
+      <span><i style="background:var(--ink3)"></i><b>Net wages alone</b></span>
+      <span><i style="background:var(--cut);opacity:.25"></i><b>ESA lost</b></span>
+    </div>
+    <p class="hint" style="margin-top:8px">The shaded zone is where permitted work is breached. This is the only shape that matters: income climbs, then falls off a cliff. There is no gentle slope down.</p>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Line by line</h2>
+  <div class="pb" style="padding:0"><table id="lines"></table></div>
+ </section>
+
+ <section class="panel">
+  <h2>The decision at the edge</h2>
+  <div class="pb" style="padding:0"><table id="edge"></table></div>
+ </section>
+
+ <section class="panel">
+  <h2>Check these</h2>
+  <div class="pb" id="flags"></div>
+ </section>
+
+ <section class="panel">
+  <h2>How this is worked out</h2>
+  <div class="pb notes">
+   <h3>Permitted work &mdash; the two limits</h3>
+   <ul>
+    <li>Fewer than 16 hours a week, <em>and</em> no more than &pound;203.50 a week after tax and National Insurance.</li>
+    <li>Breach either and there is no ESA entitlement for that week. The whole award, not the excess.</li>
+    <li>At &pound;12.71/hr the hours limit binds first: 16 hrs is &pound;203.36, under the earnings cap but over the hours cap. The practical ceiling is 15.5 hrs.</li>
+    <li>No limit on how many weeks permitted work can continue.</li>
+    <li>A PW1 form must be sent to Jobcentre Plus before starting or changing the work.</li>
+    <li>Supported permitted work &mdash; supervised by a public or voluntary sector support worker &mdash; has no hours limit, only the earnings limit. That is a real route past 16 hours if it applies.</li>
+   </ul>
+   <h3>Tax</h3>
+   <ul>
+    <li>New Style ESA is taxable income. Wages are taxable. PIP is not.</li>
+    <li>Tax is assessed on wages plus ESA against the &pound;12,570 personal allowance, and collected through the tax code against the wages.</li>
+    <li>NI is charged on earnings only, above &pound;242 a week.</li>
+    <li>The &pound;203.50 permitted work limit is measured <em>after</em> tax and NI, so tax makes slightly more room under the cap.</li>
+   </ul>
+   <h3>Council Tax Support &mdash; Newcastle's couple bands</h3>
+   <ul>
+    <li>Weekly household income: 100% discount to &pound;160; 90% to &pound;220; 85% to &pound;275; 50% to &pound;380; 25% to &pound;485; nothing above.</li>
+    <li>Earnings disregard &pound;12.50 for couples. PIP disregarded entirely. ESA counts.</li>
+    <li>The wife's earnings count. This is the one place her income matters.</li>
+    <li>Nothing at all once household savings reach &pound;6,000.</li>
+    <li>Passporting to a 100% discount applied to income-related ESA, which ceased to exist in April 2026. New Style ESA does not passport.</li>
+   </ul>
+   <h3>Not covered</h3>
+   <ul>
+    <li>Any Universal Credit. There is none on this claim &mdash; which is itself worth checking.</li>
+    <li>Housing costs. Without UC there is no housing element, and Housing Benefit is closed to new working-age claims.</li>
+    <li>Occupational or private pension income, which reduces ESA by 50p for every &pound;1 above &pound;85/week.</li>
+    <li>Disabled band reduction, which drops the council tax band by one step if the home is adapted.</li>
+   </ul>
+  </div>
+ </section>
+
+</div>
+</main>
+
+<footer>
+ <p>Rates: DWP <em>Benefit and pension rates 2026 to 2027</em>; GOV.UK permitted work factsheet (under 16 hours, &pound;203.50 after tax and NI); HMRC thresholds 2026/27; Newcastle City Council 2026/27 council tax charges and Council Tax Support couple income bands.</p>
+ <p>An estimate, not a benefits decision, and not financial or legal advice. Check against <a href="https://www.entitledto.co.uk">entitledto.co.uk</a> or <a href="https://benefits-calculator.turn2us.org.uk">Turn2us</a>. Newcastle Welfare Rights Service: 0191 277 2627. MS Society Helpline: 0808 800 8000, which runs a benefits advice service. Before any change in hours, tell Jobcentre Plus first.</p>
+</footer>
+
+<script>
+"use strict";
+var WM = 52/12;
+
+var D = {
+  stamp:"April 2026",
+  esa_p:95.55, esa_sc:50.35, esa_wc:37.95,
+  pwlim:203.50, pwhrs:16,
+  dl_e:114.60, dl_s:76.70, mb_e:80.00, mb_s:30.30,
+  pa:12570, br:20, nit:242, nir:8, nlw:12.71,
+  ct_A:1693.77, ct_B:1976.07, ct_C:2258.36, ct_D:2540.66,
+  ct_E:3105.25, ct_F:3669.84, ct_G:4234.43, ct_H:5081.32,
+  cts_1:160, cts_2:220, cts_3:275, cts_4:380, cts_5:485,
+  cts_d:12.50, cts_c:6000
+};
+var SIT = ["hours","rate","esa","pipdl","pipmob","wife","ctBand","pwDis","capital"];
+
+function $(i){ return document.getElementById(i); }
+function f(n){ return "\u00A3"+(Math.round(n*100)/100).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function f0(n){ return "\u00A3"+Math.round(n).toLocaleString("en-GB"); }
+
+function applyDefaults(){
+  for (var k in D){ var e = (k==="stamp")?$("rStamp"):$("r_"+k); if(e) e.value = D[k]; }
+}
+function readRates(){
+  var R={};
+  for (var k in D){
+    var e = (k==="stamp")?$("rStamp"):$("r_"+k);
+    if(!e){ R[k]=D[k]; continue; }
+    R[k] = (k==="stamp") ? e.value : parseFloat(e.value);
+    if (k!=="stamp" && !isFinite(R[k])) R[k]=D[k];
+  }
+  return R;
+}
+function readSit(){
+  return {
+    hours:Math.max(0,+$("hours").value||0),
+    rate:Math.max(0,+$("rate").value||0),
+    esa:$("esa").value,
+    pipdl:$("pipdl").value,
+    pipmob:$("pipmob").value,
+    wife:Math.max(0,+$("wife").value||0),
+    ctBand:$("ctBand").value,
+    pwDis:$("pwDis").checked,
+    capital:Math.max(0,+$("capital").value||0)
+  };
+}
+
+function esaRate(s,R){
+  if (s.esa==="sup") return R.esa_p+R.esa_sc;
+  if (s.esa==="wrag") return R.esa_p+R.esa_wc;
+  if (s.esa==="ass") return R.esa_p;
+  return 0;
+}
+
+function calc(s,R,hOverride){
+  var h = (hOverride===undefined) ? s.hours : hOverride;
+  var full = esaRate(s,R);
+
+  var gross = h*s.rate;
+  var ni = Math.max(0, gross-R.nit)*(R.nir/100);
+
+  // Tax on wages + ESA together (PIP is not taxable). Assume award intact first.
+  var tax = Math.max(0, (gross+full)*52 - R.pa)*(R.br/100)/52;
+  var net = gross - ni - tax;
+
+  // Permitted work: breach EITHER limit and the entire award goes.
+  var overHrs  = h >= R.pwhrs;
+  var overEarn = net > R.pwlim;
+  var breach = (full>0) && (overHrs || overEarn);
+
+  var esa = breach ? 0 : full;
+  if (breach){                                  // recompute tax without ESA
+    tax = Math.max(0, gross*52 - R.pa)*(R.br/100)/52;
+    net = gross - ni - tax;
+  }
+
+  var pip = (s.pipdl==="e"?R.dl_e : s.pipdl==="s"?R.dl_s : 0)
+          + (s.pipmob==="e"?R.mb_e : s.pipmob==="s"?R.mb_s : 0);
+  var tot = net + esa + pip;
+
+  // Newcastle CTS, couple bands. PIP disregarded.
+  var ctAnnual = R["ct_"+s.ctBand];
+  var countedEarn = (s.pwDis && !breach) ? 0 : net;
+  var ctsInc = Math.max(0, countedEarn + esa + s.wife - R.cts_d);
+  var pct = 0;
+  if (s.capital < R.cts_c){
+    var b=[[R.cts_1,1],[R.cts_2,.9],[R.cts_3,.85],[R.cts_4,.5],[R.cts_5,.25]];
+    for (var k=0;k<b.length;k++){ if (ctsInc<=b[k][0]){ pct=b[k][1]; break; } }
+  }
+  var ctsAward = ctAnnual*pct;
+  var ctWeek = (ctAnnual-ctsAward)/52;
+
+  return { h:h, full:full, gross:gross, ni:ni, tax:tax, net:net,
+    overHrs:overHrs, overEarn:overEarn, breach:breach, esa:esa, pip:pip, tot:tot,
+    ctAnnual:ctAnnual, ctsInc:ctsInc, pct:pct, ctsAward:ctsAward, ctWeek:ctWeek,
+    left:tot-ctWeek };
+}
+
+function maxHours(s,R){
+  // Largest 0.5-step h that keeps the award.
+  var best = 0;
+  for (var h=0; h<R.pwhrs; h+=0.5){
+    var m = calc(s,R,h);
+    if (!m.breach) best = h;
+  }
+  return best;
+}
+
+function render(){
+  var s=readSit(), R=readRates(), m=calc(s,R);
+  $("stampTop").textContent = R.stamp;
+  $("nlwEcho").textContent = R.nlw.toFixed(2);
+
+  $("cWk").textContent = f0(m.tot);
+  $("cWkS").textContent = f0(m.tot*WM)+" a month";
+  $("cBl").textContent = s.hours>0 ? f(m.tot/s.hours) : "\u2014";
+  $("cBlS").textContent = s.hours>0 ? "total \u00F7 "+s.hours+" hrs worked" : "";
+
+  var mh = maxHours(s,R);
+  var card=$("cRoomCard");
+  if (m.full<=0){
+    $("cRoom").textContent="n/a"; $("cRoomS").textContent="no ESA award"; card.className="card";
+  } else if (m.breach){
+    $("cRoom").textContent="BREACHED";
+    $("cRoomS").textContent = (m.overHrs?"over the hours limit":"over the earnings limit");
+    card.className="card bad";
+  } else {
+    $("cRoom").textContent = f(R.pwlim-m.net);
+    $("cRoomS").textContent = "a week, or "+(mh-s.hours).toFixed(1)+" more hrs";
+    card.className="card";
+  }
+
+  var segs=[
+    {k:"Net wages",v:m.net,c:"var(--wage)"},
+    {k:"New Style ESA",v:m.esa,c:"var(--esa)"},
+    {k:"PIP",v:m.pip,c:"var(--pip)"}
+  ].filter(function(x){return x.v>0.005});
+  var sum=segs.reduce(function(t,x){return t+x.v},0)||1;
+  $("bar").innerHTML=segs.map(function(x){return '<span style="width:'+(x.v/sum*100).toFixed(3)+'%;background:'+x.c+'" title="'+x.k+' '+f(x.v)+'"></span>'}).join("");
+  $("key").innerHTML=segs.map(function(x){return '<span><i style="background:'+x.c+'"></i><b>'+x.k+'</b><span class="v">'+f(x.v)+'</span></span>'}).join("");
+
+  var note;
+  if (m.breach) note="ESA is gone at these hours. He is working more and receiving less than he would at "+mh+" hours.";
+  else if (m.full>0) note="Inside the permitted work rules. He can add "+(mh-s.hours).toFixed(1)+" more hours a week before the award is at risk. Every one of those hours is worth its full "+f(s.rate)+", because nothing tapers.";
+  else note="No ESA award, so no permitted work limits apply.";
+  $("mNote").textContent=note;
+
+  var r=[];
+  function row(l,v,c){ r.push('<tr class="'+(c||"")+'"><td>'+l+'</td><td class="n">'+v+'</td></tr>'); }
+  r.push('<tr><th>Item</th><th class="n">Per week</th></tr>');
+  row('<span class="sw" style="background:var(--wage)"></span>Gross wages &mdash; '+s.hours+' hrs \u00D7 '+f(s.rate),'<b>'+f(m.gross)+'</b>');
+  r.push('<tr class="sub'+(m.tax>0.005?' neg':'')+'"><td>Income tax &mdash; ESA and wages are both taxable</td><td class="n">'+(m.tax>0.005?"\u2212":"")+f(m.tax)+'</td></tr>');
+  r.push('<tr class="sub'+(m.ni>0.005?' neg':'')+'"><td>National Insurance</td><td class="n">'+(m.ni>0.005?"\u2212":"")+f(m.ni)+'</td></tr>');
+  row("<b>Net wages</b>","<b>"+f(m.net)+"</b>");
+  r.push('<tr><td colspan="2" style="height:6px;padding:0;border:0"></td></tr>');
+  if (m.full>0){
+    row('<span class="sw" style="background:var(--esa)"></span>New Style ESA',
+      m.breach ? '<b style="color:var(--cut)">'+f(0)+' &mdash; LOST</b>' : '<b>'+f(m.esa)+'</b>');
+    if (m.breach) r.push('<tr class="sub neg"><td>Permitted work breached &mdash; '+(m.overHrs?"16 hrs or more":"over "+f(R.pwlim)+" net")+'</td><td class="n">\u2212'+f(m.full)+'</td></tr>');
+  }
+  if (m.pip>0.005) row('<span class="sw" style="background:var(--pip)"></span>PIP &mdash; not means-tested, not taxed',f(m.pip));
+  r.push('<tr class="tot"><td>Total per week</td><td class="n">'+f(m.tot)+'</td></tr>');
+  r.push('<tr><td colspan="2" style="height:6px;padding:0;border:0"></td></tr>');
+  r.push('<tr class="neg"><td>Council tax, band '+s.ctBand+' &mdash; no single person discount</td><td class="n">\u2212'+f(m.ctAnnual/52)+'</td></tr>');
+  r.push('<tr class="sub"><td>Council Tax Support &mdash; '+Math.round(m.pct*100)+'% band (assessed '+f(m.ctsInc)+'/wk)</td><td class="n">+'+f(m.ctsAward/52)+'</td></tr>');
+  r.push('<tr class="tot"><td>Left after council tax</td><td class="n">'+f(m.left)+'</td></tr>');
+  $("lines").innerHTML=r.join("");
+
+  // Edge table
+  var e=['<tr><th>Hours</th><th class="n">Net wages</th><th class="n">ESA</th><th class="n">Total/wk</th><th class="n">vs '+mh+'h</th></tr>'];
+  var base=calc(s,R,mh);
+  [mh-1, mh-0.5, mh, R.pwhrs, R.pwhrs+2].forEach(function(h){
+    if (h<0) return;
+    var x=calc(s,R,h);
+    var d=x.tot-base.tot;
+    e.push('<tr'+(x.breach?' class="neg"':'')+'><td>'+h+(h===mh?' <b>&larr; max</b>':'')+'</td><td class="n">'+f(x.net)+'</td><td class="n">'+(x.breach?'<b style="color:var(--cut)">nil</b>':f(x.esa))+'</td><td class="n">'+f(x.tot)+'</td><td class="n">'+(Math.abs(d)<0.005?"\u2014":(d>0?"+":"\u2212")+f(Math.abs(d)))+'</td></tr>');
+  });
+  $("edge").innerHTML=e.join("");
+
+  chart(s,R,m,mh);
+  flags(s,R,m,mh);
+  writeHash();
+}
+
+function chart(s,R,m,mh){
+  var W=620,H=280,L=54,Rt=14,T=14,B=44;
+  var pw=W-L-Rt, ph=H-T-B, maxH=20, p1=[], p2=[];
+  for (var h=0; h<=maxH+0.001; h+=0.25){
+    var mm=calc(s,R,h);
+    p1.push([h,mm.tot]); p2.push([h,mm.net]);
+  }
+  var yMax=Math.max.apply(null,p1.map(function(p){return p[1]}))*1.14||100;
+  function X(h){ return L+(h/maxH)*pw; }
+  function Y(v){ return T+ph-(v/yMax)*ph; }
+  function path(a){ return a.map(function(p,k){ return (k?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1); }).join(" "); }
+
+  var st = yMax>600?100 : yMax>300?50 : 25;
+  var o="";
+  if (m.full>0 && R.pwhrs<=maxH)
+    o+='<rect class="cliffzone" x="'+X(R.pwhrs).toFixed(1)+'" y="'+T+'" width="'+(X(maxH)-X(R.pwhrs)).toFixed(1)+'" height="'+ph+'"/>';
+  for (var v=0; v<=yMax; v+=st){
+    o+='<line class="gl" x1="'+L+'" y1="'+Y(v).toFixed(1)+'" x2="'+(W-Rt)+'" y2="'+Y(v).toFixed(1)+'"/>';
+    o+='<text class="ax" x="'+(L-7)+'" y="'+(Y(v)+3.5).toFixed(1)+'" text-anchor="end">\u00A3'+v+'</text>';
+  }
+  for (var hh=0; hh<=maxH; hh+=4)
+    o+='<text class="ax" x="'+X(hh).toFixed(1)+'" y="'+(H-B+18)+'" text-anchor="middle">'+hh+'h</text>';
+  o+='<text class="ax" x="'+(L+pw/2)+'" y="'+(H-B+34)+'" text-anchor="middle">hours worked per week</text>';
+  o+='<path class="p2" d="'+path(p2)+'"/>';
+  o+='<path class="p1" d="'+path(p1)+'"/>';
+  if (m.full>0){
+    o+='<line class="mk" x1="'+X(mh).toFixed(1)+'" y1="'+T+'" x2="'+X(mh).toFixed(1)+'" y2="'+(T+ph)+'"/>';
+    o+='<text class="ax" x="'+(X(mh)-6).toFixed(1)+'" y="'+(T+11)+'" text-anchor="end" style="fill:var(--cut);font-weight:600">max '+mh+'h</text>';
+  }
+  if (s.hours<=maxH){
+    o+='<circle cx="'+X(s.hours).toFixed(1)+'" cy="'+Y(m.tot).toFixed(1)+'" r="4.5" fill="var(--cut)"/>';
+    var end = s.hours>maxH*0.65;
+    o+='<text class="ax" x="'+(X(s.hours)+(end?-9:9)).toFixed(1)+'" y="'+(Y(m.tot)-10).toFixed(1)+'" text-anchor="'+(end?"end":"start")+'" style="fill:var(--cut);font-weight:600">'+s.hours+'h \u00B7 '+f0(m.tot)+'/wk</text>';
+  }
+  $("chart").innerHTML=o;
+}
+
+function flags(s,R,m,mh){
+  var x=[];
+
+  if (m.breach)
+    x.push(["danger","ESA award lost",
+      "At "+s.hours+" hrs and "+f(m.net)+" net a week the permitted work rules are breached &mdash; "+(m.overHrs?"the hours limit":"the earnings limit")+". ESA stops. All of it, not the excess. That surrenders "+f0(m.full*52)+" a year to gain "+f((s.hours-mh)*s.rate)+" a week in wages. He is working more and taking home less."]);
+  else if (m.full>0)
+    x.push(["","The ceiling is "+mh+" hours",
+      "Permitted work means under "+R.pwhrs+" hrs a week AND no more than "+f(R.pwlim)+" a week after tax and NI. At "+f(s.rate)+"/hr the hours limit binds first: "+R.pwhrs+" hrs is "+f(R.pwhrs*s.rate)+" gross, comfortably under the earnings cap but over the hours cap. So "+mh+" hrs = "+f(mh*s.rate)+" gross is the practical maximum."]);
+
+  if (m.tax>0.005)
+    x.push(["","He is paying income tax &mdash; check the tax code",
+      "New Style ESA is taxable. Wages "+f0(m.gross*52)+" plus ESA "+f0(m.full*52)+" is "+f0((m.gross+m.full)*52)+" a year, above the "+f0(R.pa)+" personal allowance. About "+f0(m.tax*52)+"/yr is due, normally collected by adjusting the tax code against the wages. Worth checking the code is right &mdash; DWP notifying HMRC late is a common cause of an unexpected bill. PIP is not taxable and is not in that sum."]);
+
+  if (s.esa==="wrag")
+    x.push(["danger","WRAG runs out after 365 days",
+      "New Style ESA in the Work-Related Activity Group is time-limited to a year. The Support Group is not. If MS has been placed in WRAG, that is worth challenging &mdash; and worth knowing the end date now rather than discovering it."]);
+
+  if (s.wife>0)
+    x.push(["","The wife's earnings hit Council Tax Support only",
+      "They do not touch ESA or PIP &mdash; you are right about that. But CTS is a household assessment. Her "+f(s.wife)+"/wk lifts the assessed income to "+f(m.ctsInc)+", landing in the "+Math.round(m.pct*100)+"% band. Without her earnings it would be a different band."]);
+  else
+    x.push(["","Add the wife's earnings",
+      "Left at zero, the council tax figure below is understated. CTS is assessed on household income including a partner's. ESA and PIP are unaffected either way, so this only changes the council tax line."]);
+
+  x.push(["","Confirm the permitted work disregard with the council",
+    "Some councils ignore permitted work earnings entirely for Council Tax Support. Newcastle's published scheme does not list it among the disregards, so this assumes the earnings count. One phone call to 0191 278 7878. It could be worth a whole band."]);
+
+  x.push(["","Supported permitted work has no hours limit",
+    "If the work is supervised by someone from a local council or voluntary organisation arranging work for disabled people, the 16-hour limit does not apply &mdash; only the "+f(R.pwlim)+" earnings cap. That is a genuine route past the cliff if his role could be structured that way. Worth asking about."]);
+
+  x.push(["","Is Universal Credit being left on the table",
+    "No UC means no housing help at all, and Housing Benefit is closed to new working-age claims. UC for a couple is \u00A3666.97/mth standard allowance, plus an LCWRA element, plus housing costs \u2014 less the ESA pound for pound, less 55% of the wife's earnings above the work allowance. Depending on what she earns that is either a substantial amount of unclaimed money or correctly nil. UC also has no hours rule, so it would remove this cliff entirely. Newcastle Welfare Rights on 0191 277 2627 will run the better-off calculation for free."]);
+
+  x.push(["","Tell Jobcentre Plus before changing hours, not after",
+    "A PW1 form must go to Jobcentre Plus before starting or changing permitted work. Overpayments from unreported work are recoverable and can carry a penalty. The form is on GOV.UK; post it to the address on any ESA letter."]);
+
+  $("flags").innerHTML=x.map(function(v){ return '<div class="flag '+v[0]+'"><b>'+v[1]+'</b>'+v[2]+'</div>'; }).join("");
+}
+
+function writeHash(){
+  var o={};
+  SIT.forEach(function(id){ var e=$(id); o[id]=(e.type==="checkbox")?(e.checked?1:0):e.value; });
+  for (var k in D){ var e=(k==="stamp")?$("rStamp"):$("r_"+k); if(e) o["r_"+k]=e.value; }
+  try{ history.replaceState(null,"","#"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))); }catch(e){}
+}
+function readHash(){
+  if(!location.hash||location.hash.length<3) return;
+  try{
+    var o=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+    for (var k in o){
+      var e=(k==="r_stamp")?$("rStamp"):$(k);
+      if(!e) continue;
+      if(e.type==="checkbox") e.checked=!!+o[k]; else e.value=o[k];
+    }
+    $("hoursR").value=$("hours").value;
+  }catch(e){}
+}
+function flash(t){ var m=$("msg"); m.textContent=t; setTimeout(function(){m.textContent="";},2600); }
+
+$("bSave").addEventListener("click",function(){
+  writeHash();
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(location.href).then(function(){flash("Link copied \u2014 carries every value.");},function(){flash("Copy the address bar.");});
+  else flash("Copy the address bar \u2014 it carries every value.");
+});
+$("bReset").addEventListener("click",function(){ applyDefaults(); render(); flash("Rates reset to April 2026."); });
+$("bPrint").addEventListener("click",function(){ window.print(); });
+$("hours").addEventListener("input",function(e){ $("hoursR").value=e.target.value; render(); });
+$("hoursR").addEventListener("input",function(e){ $("hours").value=e.target.value; render(); });
+
+applyDefaults();
+readHash();
+var els=document.querySelectorAll("#form input, #form select");
+for(var n=0;n<els.length;n++){
+  if(els[n].id!=="hours"&&els[n].id!=="hoursR") els[n].addEventListener("input",render);
+}
+render();
+</script>
+</body>
+</html>
